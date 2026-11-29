@@ -36,7 +36,7 @@
     height: 100dvh;
     padding: 0;
     overflow-y: auto;
-    background: #fff;
+    background: var(--paper);
     color: var(--ink);
     font-family: 'DM Sans', sans-serif;
     opacity: 0;
