@@ -33,7 +33,7 @@ if (!(await client.getDocument('services-page'))) {
   }
   await client.create({
     _id: 'services-page', _type: 'servicePage',
-    seoDescription: 'Explore Muso Launch, Signature, and Experience: website design packages with clear scope, timelines, and starting prices from Jane Muso.',
+    seoDescription: 'Compare Muso Launch, Signature, and Experience website design packages. See scope, timelines, starting prices, add-ons, and support from Muso Design Studio.',
     heroTitle: 'Launch & Grow',
     heroIntro: 'Beautifully considered websites, built to make businesses more credible, easier to discover, and simpler to contact. Every project begins with a goal, not just a page count.',
     packages,

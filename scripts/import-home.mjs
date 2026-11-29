@@ -82,7 +82,7 @@ for (const [index, service] of serviceContent.entries()) {
 await client.create({
   _id: 'home-page',
   _type: 'homePage',
-  seoDescription: 'Jane Muso designs websites for service businesses in the UAE and Kenya. Explore Veyra Cargo, Bayline Legal, JIN Restaurant, and Nacre Dental.',
+  seoDescription: 'Muso Design Studio creates websites for service businesses in the UAE and Kenya. Founded by Jane Muso. Explore web design, development, and selected work.',
   heroMeta: ['Jane Muso / digital designer & maker', 'Website design & development', 'Selected projects'],
   featuredProjects: projects.slice(0, 4).map((project, index) => ({ _type: 'reference', _key: 'project-' + index, _ref: 'project-' + project.slug })),
   galleryThesis: 'Design that looks closely.\nDevelopment that thinks ahead.',
