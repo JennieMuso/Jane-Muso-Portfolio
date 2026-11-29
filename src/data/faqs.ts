@@ -36,6 +36,6 @@ export const contactFaqs: Faq[] = [
   },
   {
     question: 'What happens when I submit the form?',
-    answer: 'Complete the form and press send to deliver your enquiry directly. You can also email me directly at jane.framer.expert@gmail.com.'
+    answer: 'Complete the form and press send to deliver your enquiry directly to the Muso Designs team. We will reply within 48 hours.'
   }
 ];

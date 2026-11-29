@@ -1,4 +1,3 @@
-const RECIPIENT = 'jane.framer.expert@gmail.com';
 const SENDER = 'Muso Design Studio <enquiries@musodesign.com>';
 const MAX_BODY_BYTES = 16_384;
 const ALLOWED_HOSTNAMES = new Set(['musodesign.com', 'www.musodesign.com']);
@@ -99,7 +98,7 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return reply('Verification failed', 403);
   }
-  if (!env.RESEND_API_KEY) return reply('Email service unavailable', 503);
+  if (!env.RESEND_API_KEY || !env.CONTACT_RECIPIENT) return reply('Email service unavailable', 503);
 
   const lines = [
     'New Muso Design Studio website enquiry', '',
@@ -115,7 +114,7 @@ export async function onRequestPost({ request, env }) {
     const sent = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: SENDER, to: [RECIPIENT], reply_to: email,
+      body: JSON.stringify({ from: SENDER, to: [env.CONTACT_RECIPIENT], reply_to: email,
         subject: 'New Muso Design Studio website enquiry', text: lines.join('\n') })
     });
     if (!sent.ok) {

@@ -141,7 +141,7 @@ window.addEventListener('load', () => {
         ? 'Please wait a moment before sending another enquiry.'
         : error.message === 'verification'
           ? 'Verification expired. Please complete it and try again.'
-        : 'Sorry, your enquiry could not be sent. Please try again, or email me directly at jane.framer.expert@gmail.com.';
+        : 'Sorry, your enquiry could not be sent. Please try again in a moment.';
     } finally {
       if (turnstileWidgetId !== undefined) window.turnstile?.reset(turnstileWidgetId);
       submit.disabled = false;
