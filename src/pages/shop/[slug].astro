@@ -21,10 +21,9 @@ const schema = graph(
   { '@type': 'Product', name: product.name, description: product.summary, url: `${siteUrl}/shop/${product.slug}/`, image: product.coverImage ? new URL(product.coverImage, siteUrl).href : undefined, brand: { '@id': `${siteUrl}/#organization` }, offers: { '@type': 'Offer', price: product.price.replace(/[^0-9.]/g, ''), priceCurrency: 'USD', url: product.checkoutUrl } }
 );
 ---
-<Layout title={`${product.name} | Framer ${product.category} | Muso Design Studio`} description={`${product.summary} Preview this ${product.category.toLowerCase()} and explore its features.`} current="shop" styles={['fonts.css', 'styles.css', 'shop-catalog.css', 'aeo-content.css']} bodyClass="shop-detail-page" image={product.coverImage} schema={schema}>
+<Layout title={`${product.name} | ${category.label} | Muso Design Studio`} description={`${product.summary} Preview this ${category.singular} and explore its features.`} current="shop" styles={['fonts.css', 'styles.css', 'shop-catalog.css', 'aeo-content.css']} bodyClass="shop-detail-page" image={product.coverImage} schema={schema}>
   <article>
     <header class="product-heading">
-      <div class="product-topline"><a href="/shop/"><Icon name="ArrowLeft" size={16} /> The shop</a><span>{category.label} / {product.price}</span></div>
       <h1>{product.name}<span>.</span></h1>
       <div class="product-title-foot"><span>Made by Jane Muso</span><span>Digital goods / {category.platform}</span></div>
     </header>

@@ -23,7 +23,6 @@ const schema = graph(
 <Layout title={`${project.name} Website Design Case Study | Muso Design Studio`} description={`${project.name}: ${project.intro} See the website brief, design approach, and finished experience from Muso Design Studio.`} current="work" styles={['fonts.css', 'styles.css', 'case-study.css', 'case-preview.css', 'aeo-content.css']} bodyClass={`case-study case-${project.slug}`} image={projectAsset(project, 'hero')} schema={schema}>
   <article style={`--case-accent:${project.accent};--case-canvas:${project.canvas}`}>
     <header class="case-heading">
-      <div class="case-index"><a href="/work/"><Icon name="ArrowLeft" size={16} /> All work</a><span>{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} &nbsp; {project.eyebrow}</span></div>
       <h1>{project.name}<span>.</span></h1>
       <div class="case-heading-bottom"><span>Website design &amp; development</span><span>Scroll to explore <Icon name="ArrowDown" size={17} /></span></div>
     </header>

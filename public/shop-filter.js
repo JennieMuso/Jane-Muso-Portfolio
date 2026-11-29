@@ -6,19 +6,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!buttons.length || !cards.length || !count) return;
 
   function select(filter, updateUrl = true) {
-    const choice = buttons.some((button) => button.dataset.filter === filter) ? filter : 'all';
+    const requested = filter === 'code-component' ? 'component' : filter;
+    const choice = buttons.some((button) => button.dataset.filter === requested) ? requested : 'all';
     let visible = 0;
+    const selectedButton = buttons.find((button) => button.dataset.filter === choice);
+    const selectedCategories = selectedButton?.dataset.categories?.split(',') || [];
     buttons.forEach((button) => {
       const active = button.dataset.filter === choice;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
     cards.forEach((card) => {
-      card.hidden = choice !== 'all' && card.dataset.category !== choice;
+      card.hidden = choice !== 'all' && !selectedCategories.includes(card.dataset.category);
       if (!card.hidden) visible++;
     });
     grid?.classList.toggle('is-filtered', choice !== 'all');
-    const selectedButton = buttons.find((button) => button.dataset.filter === choice);
     const noun = choice === 'all' ? (visible === 1 ? 'product' : 'products') : visible === 1 ? selectedButton?.dataset.singular : selectedButton?.dataset.plural;
     count.textContent = `Showing ${visible} ${noun}`;
     if (updateUrl) {

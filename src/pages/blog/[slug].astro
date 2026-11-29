@@ -27,7 +27,6 @@ const schema = graph(
 <Layout title={`${article.title} | Muso Design Studio`} description={article.excerpt} current="blog" styles={['fonts.css','styles.css','editorial.css','article.css']} bodyClass="article-page" image={article.hero} type="article" schema={schema} modified={article.modifiedAt}>
   <article>
     <header class="article-header">
-      <div class="article-topline"><a href="/blog/"><Icon name="ArrowLeft" size={16} /> All insights</a><span>{article.topic} / {article.readTime}</span></div>
       <h1>{article.title}<span>.</span></h1>
       <div class="article-byline"><span class="article-author"><img src="/assets/jennie-favicon.png" alt="" width="44" height="44" /><span>Jane Muso <small>Founder &amp; Designer</small></span></span></div>
     </header>

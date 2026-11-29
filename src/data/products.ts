@@ -11,7 +11,7 @@ export const productCategories: {
   previewNoun: string;
   platform: string;
 }[] = [
-  { value: 'component', label: 'Framer component', filterLabel: 'Framer components', singular: 'component', plural: 'components', detailHeading: 'The component', previewNoun: 'component', platform: 'Framer' },
+  { value: 'component', label: 'Framer component', filterLabel: 'Components', singular: 'component', plural: 'components', detailHeading: 'The component', previewNoun: 'component', platform: 'Framer' },
   { value: 'template', label: 'Framer website template', filterLabel: 'Website templates', singular: 'website template', plural: 'website templates', detailHeading: 'The template', previewNoun: 'template', platform: 'Framer' },
   { value: 'code-component', label: 'Code Component', filterLabel: 'Code components', singular: 'code component', plural: 'code components', detailHeading: 'The component', previewNoun: 'component', platform: 'Code' },
   { value: 'coded-website', label: 'Coded website', filterLabel: 'Coded websites', singular: 'coded website', plural: 'coded websites', detailHeading: 'The website', previewNoun: 'website', platform: 'Code' }

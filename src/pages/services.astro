@@ -38,7 +38,6 @@ const schema = graph(
   schema={schema}
 >
   <section class="services-hero" aria-labelledby="services-title">
-    <div class="services-eyebrow"><span>Muso Design Studio / Services</span><span>Website design &amp; development</span></div>
     <h1 id="services-title">{servicePage.heroTitle.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}</h1>
     <div class="services-hero-bottom">
       <p>{servicePage.heroIntro}</p>
