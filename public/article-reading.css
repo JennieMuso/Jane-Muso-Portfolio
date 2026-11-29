@@ -1,0 +1,18 @@
+.article-page .site-shell { overflow: clip; }
+
+.article-page .article-rail {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+.article-page .article-rail-inner { position: static; }
+
+.article-page .article-toc a[aria-current="location"] {
+  color: var(--red);
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .article-page .article-rail { position: static; }
+}

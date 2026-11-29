@@ -1,0 +1,44 @@
+/* Align inner-page headings with the homepage's close-to-header placement. */
+.work-page .page-intro {
+  padding-top: 0;
+  padding-left: clamp(18px, 3vw, 48px);
+  padding-right: clamp(18px, 3vw, 48px);
+}
+
+.services-page .services-hero { padding-top: 18px; }
+.services-page .services-hero h1 {
+  margin-top: 0;
+  font-size: clamp(80px, 9vw, 140px);
+}
+
+.shop-catalog-page .shop-heading {
+  min-height: 0;
+  padding-top: 12px;
+  padding-bottom: clamp(70px, 9vw, 130px);
+}
+.shop-catalog-page .shop-heading h1 { margin: 0 0 clamp(50px, 6vw, 90px); }
+
+.insights-index .blog-intro { padding-top: 0; }
+.insights-index .blog-intro h1 { margin-top: 0; }
+
+.contact-page .contact-hero { padding-top: 0; }
+.contact-page .contact-hero h1 { margin-top: 0; }
+
+.case-study .case-heading h1,
+.shop-detail-page .product-heading h1 { margin-top: 0; }
+
+.article-page .article-header { padding-top: 12px; }
+.article-page .article-header h1 {
+  max-width: 100%;
+  margin-top: 0;
+  font-size: clamp(58px, 6.8vw, 104px);
+  line-height: .96;
+}
+
+@media (max-width: 650px) {
+  .article-page .article-header h1 { font-size: clamp(34px, 9vw, 48px); }
+}
+
+@media (max-width: 560px) {
+  .work-page .page-intro { padding-top: 16px; }
+}

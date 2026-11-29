@@ -24,7 +24,7 @@ const schema = graph(
   { '@type': 'BlogPosting', '@id': `${articleUrl}#article`, headline: article.title, description: article.excerpt, image: new URL(article.hero, siteUrl).href, url: articleUrl, author: { '@id': `${siteUrl}/#jane-muso` }, publisher: { '@id': `${siteUrl}/#organization` }, articleSection: article.topic, ...(article.publishedAt && { datePublished: article.publishedAt }), ...(article.modifiedAt && { dateModified: article.modifiedAt }) }
 );
 ---
-<Layout title={`${article.title} | Muso Design Studio`} description={article.excerpt} current="blog" styles={['fonts.css','styles.css','editorial.css','article.css']} bodyClass="article-page" image={article.hero} type="article" schema={schema} modified={article.modifiedAt}>
+<Layout title={`${article.title} | Muso Design Studio`} description={article.excerpt} current="blog" styles={['fonts.css','styles.css','editorial.css','article.css','article-reading.css']} bodyClass="article-page" image={article.hero} type="article" schema={schema} modified={article.modifiedAt}>
   <article>
     <header class="article-header">
       <h1>{article.title}<span>.</span></h1>
@@ -57,5 +57,6 @@ const schema = graph(
       <span>Read next</span><strong>{next.title}<Icon name="ArrowUpRight" size={30} /></strong>
     </a>
   </article>
+  <script src="/article-toc.js" defer></script>
   <script src="/hero-parallax.js" defer></script>
 </Layout>
