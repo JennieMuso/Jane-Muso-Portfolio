@@ -1,21 +1,17 @@
-.site-shell { padding-top: 76px; }
+.site-shell { overflow: clip; }
 
 .header {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 50;
   background: var(--paper);
-  box-shadow: 0 5px 18px rgba(25, 21, 21, .10);
   transform: translateY(0);
-  transition: transform .25s ease;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .header.is-hidden { transform: translateY(-100%); pointer-events: none; }
+.header.is-returned { box-shadow: 0 5px 18px rgba(25, 21, 21, .10); }
 .header.is-hidden:focus-within { transform: translateY(0); pointer-events: auto; }
-
-@media (max-width: 800px) {
-  .site-shell { padding-top: 65px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .header { transition: none; }

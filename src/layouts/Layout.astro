@@ -46,7 +46,7 @@ const needsMotion = ['home', 'work', 'blog'].includes(current);
     <link rel="stylesheet" href="/grain.css" />
     <link rel="stylesheet" href="/heading-refinement.css" />
     <link rel="stylesheet" href="/page-heading-alignment.css" />
-    <link rel="stylesheet" href="/scroll-header.css?v=cream-shadow" />
+    <link rel="stylesheet" href="/scroll-header.css?v=sticky-return" />
   </head>
   <body class={bodyClass}>
     <div class="site-shell" id="top">
@@ -56,7 +56,7 @@ const needsMotion = ['home', 'work', 'blog'].includes(current);
     </div>
     {needsMotion && <script src="/assets/gsap.min.js" defer></script>}
     {needsMotion && <script src="/assets/ScrollTrigger.min.js" defer></script>}
-    <script src="/script.js" defer></script>
+    <script src="/script.js?v=sticky-nav" defer></script>
     <script src="/editorial-motion.js" defer></script>
   </body>
 </html>

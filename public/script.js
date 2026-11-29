@@ -29,6 +29,7 @@ function updateHeader() {
   if (scrollY < header.offsetHeight + 40 || document.body.classList.contains('menu-open')) {
     scrollDistance = 0;
     header.classList.remove('is-hidden');
+    if (scrollY < header.offsetHeight + 40) header.classList.remove('is-returned');
     return;
   }
   const direction = Math.sign(change);
@@ -37,6 +38,7 @@ function updateHeader() {
   scrollDistance += Math.abs(change);
   if (scrollDistance > 18) {
     header.classList.toggle('is-hidden', direction > 0);
+    header.classList.toggle('is-returned', direction < 0);
     scrollDistance = 0;
   }
 }
