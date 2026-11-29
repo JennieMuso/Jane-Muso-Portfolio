@@ -4,7 +4,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background: #fff;
+  background: var(--paper);
   transform: translateY(0);
   transition: transform .25s ease;
 }
