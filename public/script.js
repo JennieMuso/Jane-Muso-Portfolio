@@ -15,6 +15,35 @@ window.addEventListener('resize', fitDisplayTitles);
 
 const menuButton = document.querySelector('.menu-toggle');
 const mobileNav = document.getElementById('mobile-nav');
+const header = document.querySelector('.header');
+let previousScrollY = window.scrollY;
+let scrollDistance = 0;
+let scrollDirection = 0;
+let scrollFrame = 0;
+
+function updateHeader() {
+  scrollFrame = 0;
+  const scrollY = Math.max(0, window.scrollY);
+  const change = scrollY - previousScrollY;
+  previousScrollY = scrollY;
+  if (scrollY < header.offsetHeight + 40 || document.body.classList.contains('menu-open')) {
+    scrollDistance = 0;
+    header.classList.remove('is-hidden');
+    return;
+  }
+  const direction = Math.sign(change);
+  if (direction && direction !== scrollDirection) scrollDistance = 0;
+  if (direction) scrollDirection = direction;
+  scrollDistance += Math.abs(change);
+  if (scrollDistance > 18) {
+    header.classList.toggle('is-hidden', direction > 0);
+    scrollDistance = 0;
+  }
+}
+window.addEventListener('scroll', () => {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeader);
+}, { passive: true });
+
 let menuCloseTimer;
 mobileNav.inert = true;
 function setMobileMenu(open, returnFocus = false) {
@@ -23,6 +52,7 @@ function setMobileMenu(open, returnFocus = false) {
   menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   document.body.classList.toggle('menu-open', open);
   if (open) {
+    header.classList.remove('is-hidden');
     mobileNav.hidden = false;
     mobileNav.inert = false;
     requestAnimationFrame(() => mobileNav.classList.add('is-open'));

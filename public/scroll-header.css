@@ -1,0 +1,21 @@
+.site-shell { padding-top: 76px; }
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: #fff;
+  transform: translateY(0);
+  transition: transform .25s ease;
+}
+
+.header.is-hidden { transform: translateY(-100%); pointer-events: none; }
+.header.is-hidden:focus-within { transform: translateY(0); pointer-events: auto; }
+
+@media (max-width: 800px) {
+  .site-shell { padding-top: 65px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header { transition: none; }
+}

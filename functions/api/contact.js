@@ -8,6 +8,28 @@ const choices = {
   budgetBand: ['first', 'second', 'third', 'fourth', 'guidance', 'custom'],
   timeline: ['as-soon-as-possible', 'within-one-month', 'two-to-three-months', 'flexible']
 };
+const projectTypeLabels = {
+  new: 'A brand-new website',
+  redesign: 'Redesigning an existing website',
+  development: 'Development of an existing design',
+  other: 'Something else'
+};
+const packageDetails = {
+  launch: { name: 'Muso Launch', USD: 'USD 2,500', AED: 'AED 8,500' },
+  signature: { name: 'Muso Signature', USD: 'USD 4,500', AED: 'AED 15,000' },
+  experience: { name: 'Muso Experience', USD: 'USD 7,500', AED: 'AED 25,000' },
+  unsure: { name: 'Not sure yet — guidance requested' }
+};
+const budgetLabels = {
+  USD: { first: 'USD 1,500–3,000', second: 'USD 3,000–4,500', third: 'USD 4,500–7,500', fourth: 'USD 7,500+' },
+  AED: { first: 'AED 5,000–8,500', second: 'AED 8,500–15,000', third: 'AED 15,000–25,000', fourth: 'AED 25,000+' }
+};
+const timelineLabels = {
+  'as-soon-as-possible': 'As soon as possible',
+  'within-one-month': 'Within 1 month',
+  'two-to-three-months': 'In 2–3 months',
+  flexible: 'Flexible'
+};
 
 function reply(message, status) {
   return Response.json({ message }, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -65,7 +87,7 @@ export async function onRequestPost({ request, env }) {
   const customBudget = field(data, 'customBudget', 12);
   const pageCount = field(data, 'pageCount', 6);
   if (!choices.currency.includes(currency) || !choices.projectType.includes(projectType) ||
-      !packageId || !/^[a-zA-Z0-9_-]+$/.test(packageId) ||
+      !packageId || !Object.hasOwn(packageDetails, packageId) ||
       !choices.budgetBand.includes(budgetBand) || !choices.timeline.includes(timeline) ||
       !name || !email || !details || business === null || website === null) {
     return reply('Please complete the required fields', 400);
@@ -100,15 +122,24 @@ export async function onRequestPost({ request, env }) {
   }
   if (!env.RESEND_API_KEY || !env.CONTACT_RECIPIENT) return reply('Email service unavailable', 503);
 
+  const selectedPackage = packageDetails[packageId];
+  const packageLabel = selectedPackage[currency]
+    ? `${selectedPackage.name} (from ${selectedPackage[currency]})`
+    : selectedPackage.name;
+  const budgetLabel = budgetBand === 'custom'
+    ? `${currency} ${Number(customBudget).toLocaleString('en-US')} (custom)`
+    : budgetBand === 'guidance'
+      ? 'Guidance requested'
+      : budgetLabels[currency][budgetBand];
   const lines = [
     'New Muso Design Studio website enquiry', '',
     `Name: ${name}`, `Email: ${email}`,
     `Business: ${business || 'Not provided'}`,
     `Existing website: ${website || 'Not provided'}`, '',
-    `Currency: ${currency}`, `Project type: ${projectType}`,
-    `Package: ${packageId}`, `Budget band: ${budgetBand}`,
-    ...(budgetBand === 'custom' ? [`Custom budget: ${currency} ${customBudget}`, `Estimated pages: ${pageCount}`] : []),
-    `Timeline: ${timeline}`, '', 'Project details:', details
+    `Currency: ${currency}`, `Project type: ${projectTypeLabels[projectType]}`,
+    `Package: ${packageLabel}`, `Budget: ${budgetLabel}`,
+    ...(budgetBand === 'custom' ? [`Estimated pages: ${pageCount}`] : []),
+    `Timeline: ${timelineLabels[timeline]}`, '', 'Project details:', details
   ];
   try {
     const sent = await fetch('https://api.resend.com/emails', {
