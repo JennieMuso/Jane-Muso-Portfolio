@@ -1,0 +1,6 @@
+/* A reversible typography preview; keep heading copy and sizing unchanged. */
+.site-shell main h2:not(.about-statement),
+.site-shell main h2.about-statement,
+.site-shell main h3 {
+  text-transform: uppercase;
+}
