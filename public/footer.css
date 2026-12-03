@@ -105,6 +105,8 @@
   70% { transform: translateY(-7px); }
 }
 .footer-bottom {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
