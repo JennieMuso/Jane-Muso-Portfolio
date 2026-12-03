@@ -24,14 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.addEventListener('load', () => {
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fullMotion = matchMedia('(min-width: 801px) and (pointer: fine)').matches && !navigator.connection?.saveData;
   gsap.registerPlugin(ScrollTrigger);
   gsap.utils.toArray('[data-reveal]').forEach((item) => {
     gsap.from(item, {
-      y: 55, opacity: 0, duration: .9, ease: 'power3.out',
+      y: fullMotion ? 55 : 12, opacity: 0, duration: fullMotion ? .9 : .45, ease: 'power3.out',
       scrollTrigger: { trigger: item, start: 'top 88%', once: true }
     });
   });
-  if (document.querySelector('.case-jin-restaurant')) {
+  if (fullMotion && document.querySelector('.case-jin-restaurant')) {
     gsap.utils.toArray('.floating-food').forEach((item, index) => {
       gsap.to(item, { y: index ? -36 : 38, rotation: index ? 28 : -30, ease: 'none', scrollTrigger: { trigger: '.case-device-scene', start: 'top bottom', end: 'bottom top', scrub: true } });
     });

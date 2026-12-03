@@ -76,9 +76,10 @@ window.matchMedia('(min-width: 801px)').addEventListener('change', event => {
 });
 
 const solutionPanels = [...document.querySelectorAll('.solution')];
+const fullMotion = window.matchMedia('(min-width: 801px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 solutionPanels.forEach(panel => panel.addEventListener('toggle', () => {
   if (panel.open) solutionPanels.filter(other => other !== panel).forEach(other => { other.open = false; });
-  if (panel.open && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (panel.open && window.gsap && fullMotion.matches) {
     gsap.fromTo(panel.querySelectorAll('.solution-content > *'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .08, ease: 'power3.out' });
   }
   if (panel.open && window.ScrollTrigger) ScrollTrigger.refresh();
@@ -86,7 +87,7 @@ solutionPanels.forEach(panel => panel.addEventListener('toggle', () => {
 
 const contact = document.querySelector('.contact');
 const pupils = [...document.querySelectorAll('.contact-pupil')];
-if (contact && pupils.length && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (contact && pupils.length && window.gsap && fullMotion.matches) {
   const moveX = pupils.map(pupil => gsap.quickTo(pupil, 'x', { duration: .35, ease: 'power2.out' }));
   const moveY = pupils.map(pupil => gsap.quickTo(pupil, 'y', { duration: .35, ease: 'power2.out' }));
   contact.addEventListener('pointermove', event => {
@@ -103,7 +104,7 @@ if (contact && pupils.length && window.gsap && !window.matchMedia('(prefers-redu
 if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.registerPlugin(ScrollTrigger);
   const revealWords = [...document.querySelectorAll('.about-statement .reveal-word')];
-  if (revealWords.length) {
+  if (revealWords.length && fullMotion.matches) {
     ScrollTrigger.create({
       trigger: '.about-story', start: 'top 70%', end: 'bottom 38%', scrub: true,
       onUpdate: self => {
@@ -112,7 +113,7 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
       }
     });
   }
-  if (!window.matchMedia('(max-width: 700px)').matches && !navigator.connection?.saveData) document.querySelectorAll('.insight-media img, .blog-article-image img').forEach(image => {
+  if (fullMotion.matches && !navigator.connection?.saveData) document.querySelectorAll('.insight-media img, .blog-article-image img').forEach(image => {
     gsap.fromTo(image, { yPercent: -6 }, {
       yPercent: 6,
       ease: 'none',

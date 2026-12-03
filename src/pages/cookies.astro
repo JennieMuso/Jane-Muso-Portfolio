@@ -1,0 +1,12 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+const emailHref = 'mailto:jane.expert.framer@gmail.com';
+---
+<LegalPage title="Cookies & Tracking" heading="Cookies" sectionLabel="Cookies" description="Information about cookies, security tools, previews, and planned analytics on the Muso Design Studio website." intro="What the site currently loads, and how analytics choices will work when PostHog is added.">
+  <aside class="legal-aside"><p>Cookies &amp; tracking</p><a href="/privacy/">Privacy Policy</a></aside>
+  <div class="legal-copy">
+    <section><h2>Current site tools</h2><p>Cloudflare delivers and protects the site. The enquiry page loads Cloudflare Turnstile to help prevent spam. Some images are served by Sanity. Live project and product previews may load websites operated by others when you scroll to them. Those services may have their own storage and tracking practices.</p><p class="legal-note">This page describes the current source code. Storage set by the live Cloudflare configuration or an embedded preview must be checked on the deployed site.</p></section>
+    <section><h2>Analytics</h2><p>PostHog is not active in the current website source. Jane plans to use it to understand how pages are used. Before it is enabled, the site will explain what is collected and provide an analytics choice where required. Optional analytics will not load before that choice.</p></section>
+    <section><h2>Questions</h2><p>For questions about the site’s use of storage or tracking, <a href={emailHref}>Email me</a>. See the <a href="/privacy/">Privacy Policy</a> for information about project enquiries and your privacy choices.</p></section>
+  </div>
+</LegalPage>

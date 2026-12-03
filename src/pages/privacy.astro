@@ -1,0 +1,14 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+const emailHref = 'mailto:jane.expert.framer@gmail.com';
+---
+<LegalPage title="Privacy Policy" heading="Privacy" sectionLabel="Privacy" description="How Jane at Muso Design Studio handles project enquiries and information collected through this website." intro="A clear account of what happens when you browse, send a project enquiry, or follow a link to a product checkout.">
+  <aside class="legal-aside"><p>Privacy Policy</p><a href={emailHref}>Email me</a></aside>
+  <div class="legal-copy">
+    <section><h2>Who handles your information</h2><p>This website is operated by Jane, founder of Muso Design Studio, based in Kenya. Jane handles project enquiries personally. For questions about your information or a request to access, correct, or delete it, <a href={emailHref}>Email me</a>.</p></section>
+    <section><h2>Project enquiries</h2><p>The enquiry form asks for your name, email address, project type, preferred package, budget range, timeline, and project description. You can also provide a business name, website, custom budget, and estimated page count. Jane uses this information to understand your request and reply to you. It is not added to a marketing list.</p><p>The form runs on Cloudflare Pages. Cloudflare Turnstile helps check for automated submissions, and Resend delivers the enquiry to Jane’s inbox. The form’s security check can involve your IP address. These providers process information needed to deliver and protect the service.</p></section>
+    <section><h2>Browsing and external services</h2><p>Cloudflare hosts the website and may process technical request information for delivery and security. Some site images are served by Sanity. Project and product pages can include previews hosted on other websites; loading those previews may connect your browser to their operators. Product purchases open Lemon Squeezy’s checkout, where its own checkout terms and privacy information apply.</p><p>PostHog analytics is planned but is not currently included in this website’s source. This policy and the <a href="/cookies/">Cookies page</a> will be updated before it is enabled.</p></section>
+    <section><h2>How long information is kept</h2><p>Jane keeps project enquiry emails for up to 12 months, then deletes them unless an active project, a dispute, or a legal obligation requires longer. Checkout and technical records held by third-party providers follow their own retention practices.</p></section>
+    <section><h2>Your choices</h2><p>You can ask Jane about the information held about you, request a correction or deletion, or raise a concern by using <a href={emailHref}>Email me</a>. Some requests may be limited by an applicable legal obligation. You can also contact Kenya’s <a href="https://www.odpc.go.ke/" target="_blank" rel="noopener noreferrer">Office of the Data Protection Commissioner</a>.</p></section>
+  </div>
+</LegalPage>

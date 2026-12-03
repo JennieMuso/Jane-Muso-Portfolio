@@ -10,7 +10,10 @@ const staticPaths = [
   { path: '/services/', lastmod: '2026-11-18' },
   { path: '/work/', lastmod: aeoContentUpdated },
   { path: '/blog/', lastmod: aeoContentUpdated },
-  { path: '/shop/' }
+  { path: '/shop/' },
+  { path: '/privacy/' },
+  { path: '/cookies/' },
+  { path: '/terms/' }
 ];
 
 export const GET: APIRoute = async () => {

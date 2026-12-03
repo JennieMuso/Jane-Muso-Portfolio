@@ -40,6 +40,7 @@
   text-transform: uppercase;
 }
 .footer-links a, .footer-intro > a, .footer-bottom a { transition: color .2s ease; }
+.footer-legal{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:13px}
 .footer-links a:hover, .footer-intro > a:hover, .footer-bottom a:hover,
 .footer-links a:focus-visible, .footer-intro > a:focus-visible, .footer-bottom a:focus-visible { color: #e6a6a8; }
 .footer-signature {
@@ -145,7 +146,9 @@
   .footer-object--pizza { --x: 78%; --y: 98px; --size: 70px; }
   .footer-object--bag { --x: 13%; --y: 182px; --size: 75px; }
   .footer-object--laptop { --x: 88%; --y: 185px; --size: 86px; }
-  .footer-bottom { flex-wrap: nowrap; gap: 12px; font-size: 11px; }
+  .footer-bottom { flex-wrap: wrap; gap: 12px; font-size: 11px; }
+  .footer-bottom > a { order: 2; margin-left: auto; }
+  .footer-legal { order: 3; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .footer-links a, .footer-intro > a, .footer-bottom a, .footer-wordmark { transition: none; }

@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const { title, description, heading, intro, sectionLabel } = Astro.props;
+---
+<Layout title={`${title} | Muso Design Studio`} description={description} current="legal" styles={['fonts.css', 'styles.css', 'legal.css']} bodyClass="legal-page">
+  <header class="legal-hero">
+    <div class="legal-hero-top"><span>Muso Design Studio</span><span>Information / {sectionLabel}</span></div>
+    <h1>{heading}<span>.</span></h1>
+    <p>{intro}</p>
+  </header>
+  <div class="legal-content"><slot /></div>
+</Layout>

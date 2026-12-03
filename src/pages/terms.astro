@@ -1,0 +1,13 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+const emailHref = 'mailto:jane.expert.framer@gmail.com';
+---
+<LegalPage title="Terms" heading="Terms" sectionLabel="Terms" description="Website, enquiry, and digital product terms for Muso Design Studio." intro="The terms for using this website, discussing a project, and buying a digital product.">
+  <aside class="legal-aside"><p>Website terms</p><a href={emailHref}>Email me</a></aside>
+  <div class="legal-copy">
+    <section><h2>About the site</h2><p>This website is operated by Jane, founder of Muso Design Studio, based in Kenya. The portfolio, articles, and service information help you explore Jane’s work. Prices and package descriptions are starting guides and may change; a project is agreed only when Jane and the client accept a separate proposal or contract.</p></section>
+    <section><h2>Digital products</h2><p>Digital products are purchased through Lemon Squeezy, which handles checkout and payment as the merchant of record. Review the product description and Lemon Squeezy’s <a href="https://www.lemonsqueezy.com/buyer-terms" target="_blank" rel="noopener noreferrer">Buyer Terms</a> before buying.</p><p>Because products are delivered digitally, Jane’s policy is not to offer a change-of-mind refund after delivery. This does not limit any remedy required by applicable law or Lemon Squeezy’s buyer terms, including where a product is not delivered or has a material problem. For help with an order, <a href={emailHref}>Email me</a>.</p><p>Unless a product states otherwise, buying it does not transfer ownership of its design or code. Please <a href={emailHref}>Email me</a> before purchase if the permitted uses are unclear.</p></section>
+    <section><h2>Project services</h2><p>Submitting an enquiry does not commit you to a purchase. If you decide to work with Jane, the agreed proposal or contract will set the project scope, schedule, payment terms, and deliverables.</p></section>
+    <section><h2>Questions</h2><p>If you have a question about a product, project, or these terms, <a href={emailHref}>Email me</a>. For information about personal data, read the <a href="/privacy/">Privacy Policy</a>.</p></section>
+  </div>
+</LegalPage>

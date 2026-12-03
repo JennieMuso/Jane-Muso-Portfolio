@@ -1,0 +1,21 @@
+.legal-hero,.legal-content{padding-left:clamp(18px,3vw,48px);padding-right:clamp(18px,3vw,48px)}
+.legal-hero{min-height:min(66svh,650px);display:flex;flex-direction:column;padding-top:28px;padding-bottom:72px;border-bottom:1px solid var(--ink)}
+.legal-hero-top{display:flex;justify-content:space-between;gap:20px;font-size:12px;font-weight:700}
+.legal-hero h1{margin:auto 0 34px;color:var(--red);font:700 clamp(76px,13vw,210px)/.86 Oswald,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.legal-hero h1 span{color:var(--ink)}
+.legal-hero>p{max-width:700px;margin:0;font-size:clamp(21px,2vw,31px);line-height:1.25;letter-spacing:-.025em}
+.legal-content{display:grid;grid-template-columns:minmax(160px,.42fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);padding-top:100px;padding-bottom:150px}
+.legal-aside{align-self:start;position:sticky;top:110px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.legal-aside p{max-width:18ch;margin:0 0 26px}
+.legal-aside a,.legal-copy a{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.legal-copy{max-width:780px}
+.legal-copy section{padding:0 0 50px;margin:0 0 52px;border-bottom:1px solid #b5aaa1}
+.legal-copy section:last-child{border:0;margin-bottom:0;padding-bottom:0}
+.legal-copy h2{margin:0 0 22px;color:var(--red);font:600 clamp(36px,4vw,66px)/1 Oswald,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+.legal-copy h3{margin:34px 0 14px;font-size:19px}
+.legal-copy p,.legal-copy li{font-size:clamp(16px,1.25vw,19px);line-height:1.58}
+.legal-copy p{margin:0 0 19px}
+.legal-copy ul{padding-left:24px;margin:0 0 21px}
+.legal-copy li+li{margin-top:9px}
+.legal-note{padding:18px 22px;background:#e7e1d7;border-left:1px solid var(--red)}
+@media(max-width:700px){.legal-hero{min-height:460px;padding-bottom:52px}.legal-hero h1{font-size:clamp(62px,16vw,120px)}.legal-content{display:block;padding-top:55px;padding-bottom:100px}.legal-aside{position:static;margin-bottom:60px}.legal-aside p{max-width:none}.legal-copy section{padding-bottom:38px;margin-bottom:40px}}
