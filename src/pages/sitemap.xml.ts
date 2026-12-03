@@ -12,7 +12,6 @@ const staticPaths = [
   { path: '/blog/', lastmod: aeoContentUpdated },
   { path: '/shop/' },
   { path: '/privacy/' },
-  { path: '/cookies/' },
   { path: '/terms/' }
 ];
 

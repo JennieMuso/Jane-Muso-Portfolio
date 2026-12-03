@@ -40,7 +40,8 @@
   text-transform: uppercase;
 }
 .footer-links a, .footer-intro > a, .footer-bottom a { transition: color .2s ease; }
-.footer-legal{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:13px}
+.footer-legal{display:flex;flex-wrap:wrap;column-gap:clamp(24px,3vw,44px);row-gap:12px;font-size:13px}
+.footer-legal a{white-space:nowrap}
 .footer-links a:hover, .footer-intro > a:hover, .footer-bottom a:hover,
 .footer-links a:focus-visible, .footer-intro > a:focus-visible, .footer-bottom a:focus-visible { color: #e6a6a8; }
 .footer-signature {
