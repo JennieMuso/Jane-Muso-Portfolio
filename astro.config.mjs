@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://musodesigns.pages.dev',
+  site: 'https://musodesign.com',
   output: 'static',
   build: {
     format: 'directory'

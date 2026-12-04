@@ -4,16 +4,16 @@
 
 ## Main pages
 
-- [Home](https://musodesigns.pages.dev/): Introduction to Jane Muso, selected work, services, and recent writing.
-- [Work](https://musodesigns.pages.dev/work/): Website design and development case studies.
-- [Services](https://musodesigns.pages.dev/services/): Website packages, starting prices, deliverables, add-ons, and ongoing care.
-- [Blog](https://musodesigns.pages.dev/blog/): Articles about design, strategy, tools, and user experience.
-- [Shop](https://musodesigns.pages.dev/shop/): Framer and code components, templates, and websites.
-- [Contact](https://musodesigns.pages.dev/contact/): Project enquiry form and contact details.
+- [Home](https://musodesign.com/): Introduction to Jane Muso, selected work, services, and recent writing.
+- [Work](https://musodesign.com/work/): Website design and development case studies.
+- [Services](https://musodesign.com/services/): Website packages, starting prices, deliverables, add-ons, and ongoing care.
+- [Blog](https://musodesign.com/blog/): Articles about design, strategy, tools, and user experience.
+- [Shop](https://musodesign.com/shop/): Framer and code components, templates, and websites.
+- [Contact](https://musodesign.com/contact/): Project enquiry form and contact details.
 
 ## Discovery
 
-- [Sitemap](https://musodesigns.pages.dev/sitemap.xml): Index of public pages.
-- [Robots policy](https://musodesigns.pages.dev/robots.txt): Crawling directives.
+- [Sitemap](https://musodesign.com/sitemap.xml): Index of public pages.
+- [Robots policy](https://musodesign.com/robots.txt): Crawling directives.
 
 Product details and article content can change when new work is published. Use the linked pages for current information.
