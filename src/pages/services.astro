@@ -3,18 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import { getServicePage } from '../lib/services';
-import { faqSchema } from '../data/seo';
+import { faqSchema, graph, organizationSchema, personSchema, siteUrl } from '../data/seo';
 
 const servicePage = await getServicePage();
 const { packages: servicePackages, addOns: serviceAddOns } = servicePage;
-import { graph, organizationSchema, personSchema, siteUrl } from '../data/seo';
 
 const schema = graph(
   organizationSchema,
   personSchema,
   {
     '@type': 'CollectionPage',
-    name: 'Website design and development packages by Muso Design Studio',
+    name: 'Website design and redesign for service businesses by Muso Design Studio',
     url: `${siteUrl}/services/`,
     mainEntity: {
       '@type': 'ItemList',
@@ -30,7 +29,7 @@ const schema = graph(
 );
 ---
 <Layout
-  title="Website Design Packages & Services | Muso Design Studio"
+  title="Website Design & Redesign for Service Businesses | Muso"
   description={servicePage.seoDescription}
   current="services"
   styles={['fonts.css', 'styles.css', 'services.css', 'faq.css']}
@@ -40,8 +39,8 @@ const schema = graph(
   <section class="services-hero" aria-labelledby="services-title">
     <h1 id="services-title">{servicePage.heroTitle.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}</h1>
     <div class="services-hero-bottom">
-      <p>{servicePage.heroIntro}</p>
-      <a href="#packages">Explore the packages <Icon name="ArrowDown" size={20} /></a>
+      <div class="services-hero-copy">{servicePage.heroIntro.split(/\n\s*\n/).map((paragraph) => <p>{paragraph}</p>)}</div>
+      <a href="#packages">Compare website packages <Icon name="ArrowDown" size={20} /></a>
     </div>
   </section>
 
@@ -61,6 +60,7 @@ const schema = graph(
         <div class="tier-facts"><div><span>Typical delivery</span><strong>{item.duration}</strong></div><div><span>Unique pages</span><strong>{item.pages}</strong></div></div>
         <div class="tier-audience"><h3>Who it’s for</h3><p>{item.audience}</p></div>
         <div class="tier-includes"><h3>What you receive</h3><ul>{item.deliverables.map((deliverable) => <li>{deliverable}</li>)}</ul></div>
+        {item.id === 'signature' && <p class="tier-example">Planning a clinic redesign? <a href="/work/nacre-dental/">See the Nacre Dental website concept</a> for an example of how I organise treatment information and the path to booking.</p>}
         <a class="tier-action" href={`/contact/?package=${encodeURIComponent(item.id)}#project-brief`}>Discuss {item.name} <Icon name="ArrowUpRight" size={22} /></a>
       </div>
     </div>
@@ -89,12 +89,43 @@ const schema = graph(
   </section>
 
   <section class="services-addons" id="add-ons" aria-labelledby="addons-title">
-    <div class="addons-header"><span class="section-kicker">Optional add-ons &amp; ongoing care</span><h2 id="addons-title">Make it<br />your own<span>.</span></h2><p>{servicePage.addOnsIntro}</p></div>
+    <div class="addons-header"><span class="section-kicker">Optional add-ons &amp; ongoing care</span><h2 id="addons-title">Add to your<br />website package<span>.</span></h2><p>{servicePage.addOnsIntro}</p></div>
     <div class="addons-list" aria-label="Optional add-on prices">{serviceAddOns.map((addon) => <div class="addon-row"><div><h3>{addon.name}</h3>{addon.note && <p>{addon.note}</p>}</div><div class="addon-price"><strong>{addon.priceUsd || addon.price}</strong>{addon.priceUsd && addon.priceUsd !== addon.price && <small>{addon.price}</small>}</div></div>)}</div>
-    <div class="care-intro"><span class="section-kicker">Stay in good shape</span><h3>Care after launch<span>.</span></h3></div>
+    <div class="care-intro"><span class="section-kicker">Stay in good shape</span><h3>Website care after launch<span>.</span></h3></div>
     <div class="care-options">{servicePage.careOptions.map((care, index) => <div><span>{String(index + 1).padStart(2, '0')} / {care.name}</span><strong>{(care.priceUsd || care.price).replace(/\s*\/\s*month$/i, '')}{/\/\s*month$/i.test(care.priceUsd || care.price) && <em> / month</em>}</strong>{care.priceUsd && <small>{care.price}</small>}<p>{care.description}</p></div>)}</div>
-    <div class="services-terms"><p>{servicePage.terms}</p><details><summary>What is outside the package scope?</summary><p>{servicePage.scopeExclusions}</p></details></div>
-    <div class="services-end"><span>Have something in mind?</span><a href="/contact/#project-brief">LET’S MAKE<br />IT HAPPEN<Icon name="ArrowUpRight" size={42} /></a></div>
+    <div class="services-terms"><p>{servicePage.terms}</p><details><summary>What’s quoted separately?</summary><p>{servicePage.scopeExclusions}</p></details></div>
+    <div class="services-end">
+      <div><h2>Tell me what your website needs to do</h2><p>Share what your business does, what you want to improve, and your current website link if you have one. We’ll use that to talk through which package and scope fit.</p></div>
+      <a href="/contact/#project-brief">Tell me about your project<Icon name="ArrowUpRight" size={24} /></a>
+    </div>
   </section>
   <Faq id="services-faq-title" title={servicePage.faqHeading} intro={servicePage.faqIntro} questions={servicePage.faqs} />
 </Layout>
+
+<style>
+  .services-hero h1 {
+    max-width: 19ch;
+    font-size: clamp(2.6rem, 8.6vw, 8.5rem);
+    line-height: .94;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .services-hero-copy p + p { margin-top: .8em; }
+  .tier-example { margin: 0 0 1.5rem; max-width: 54ch; }
+  .tier-example a { color: var(--red); text-decoration: underline; text-underline-offset: .2em; }
+  .services-process h2, .addons-header h2, .care-intro h3 {
+    font-size: clamp(2.8rem, 7.4vw, 8.5rem);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .services-end { min-height: 0; gap: clamp(2rem, 6vw, 5.5rem); }
+  .services-end h2 {
+    margin: 0;
+    max-width: 18ch;
+    font: 700 clamp(2.7rem, 8vw, 8.5rem)/.95 Oswald, sans-serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .services-end p { max-width: 52ch; margin: 1.5rem 0 0; font-size: clamp(1.125rem, 2vw, 1.65rem); }
+  .services-end a { width: fit-content; align-items: center; gap: .8rem; font-weight: 700; font-family: inherit; font-size: 1rem; line-height: 1.4; letter-spacing: normal; border-bottom: 2px solid currentColor; padding-bottom: .5rem; }
+</style>
