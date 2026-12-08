@@ -12,6 +12,27 @@ export async function getStaticPaths() {
 }
 
 const { project, index, total, next } = Astro.props as { project: Project; index: number; total: number; next: Project };
+const isNacre = project.slug === 'nacre-dental';
+const nacreJourney = [
+  {
+    "title": "Find the right treatment",
+    "file": "treatments",
+    "alt": "Nacre’s services page with a short guide above the Dental fillings and Teeth whitening cards",
+    "note": "The services page gives each treatment a plain-language summary before linking to more detail. It also offers an examination as a starting point for someone who doesn’t know which service to choose."
+  },
+  {
+    "title": "Read in English or Arabic",
+    "file": "arabic",
+    "alt": "Nacre’s Arabic homepage with right-to-left navigation, an Arabic booking button, and the language control",
+    "note": "The language control is in the header. The Arabic version uses a right-to-left layout and keeps services and booking in its own navigation, so visitors don’t have to switch back to English to continue."
+  },
+  {
+    "title": "Know what happens after requesting a visit",
+    "file": "booking",
+    "alt": "The appointment request form beside an explanation that the request does not confirm an appointment",
+    "note": "The form asks for a reason for the visit and a preferred date and time. The demo prepares an email, not a confirmed booking. The explanation beside the form sets that expectation before someone starts typing."
+  }
+];
 const sanityProjectId = import.meta.env.SANITY_PROJECT_ID || 'lpyuxxi7';
 const sanityDataset = import.meta.env.SANITY_DATASET || 'production';
 const schema = graph(
@@ -20,11 +41,11 @@ const schema = graph(
   { '@type': 'CreativeWork', name: `${project.name} website`, url: `${siteUrl}/work/${project.slug}/`, image: new URL(projectAsset(project, 'hero'), siteUrl).href, description: project.intro, creator: { '@id': `${siteUrl}/#jane-muso` }, sameAs: project.liveUrl }
 );
 ---
-<Layout title={`${project.name} Website Design Case Study | Muso Design Studio`} description={`${project.name}: ${project.intro} See the website brief, design approach, and finished experience from Muso Design Studio.`} current="work" styles={['fonts.css', 'styles.css', 'case-study.css', 'case-preview.css', 'aeo-content.css']} bodyClass={`case-study case-${project.slug}`} image={projectAsset(project, 'hero')} schema={schema}>
+<Layout title={`${project.name} Website Design Case Study | Muso Design Studio`} description={isNacre ? 'A bilingual dental website concept for Dubai, by Muso Design Studio. See how patients find a treatment, switch to Arabic, and request a visit.' : `${project.name}: ${project.intro} See the website brief, design approach, and finished experience from Muso Design Studio.`} current="work" styles={['fonts.css', 'styles.css', 'case-study.css', 'case-preview.css', 'aeo-content.css']} bodyClass={`case-study case-${project.slug}`} image={projectAsset(project, 'hero')} schema={schema}>
   <article style={`--case-accent:${project.accent};--case-canvas:${project.canvas}`}>
     <header class="case-heading">
       <h1>{project.name}<span>.</span></h1>
-      <div class="case-heading-bottom"><span>Website design &amp; development</span><span>Scroll to explore <Icon name="ArrowDown" size={17} /></span></div>
+      <div class="case-heading-bottom"><span>{isNacre ? 'Website concept for a fictional Dubai clinic' : 'Website design & development'}</span><span>Scroll to explore <Icon name="ArrowDown" size={17} /></span></div>
     </header>
 
     <figure class="case-hero parallax-frame">
@@ -43,10 +64,26 @@ const schema = graph(
         <div class="case-fact-title"><span class="case-label">01 / The project</span><h2 id="case-overview-title">{project.name}</h2></div>
         <div class="case-fact-block"><h3>Disciplines</h3><ul>{project.disciplines.map((item) => <li><Icon name="ArrowUpRight" size={17} /> {item}</li>)}</ul></div>
         <div class="case-fact-block"><h3>Technology</h3><ul class="case-stack">{project.stack.map((item) => <li>{item}</li>)}</ul></div>
-        <a class="case-visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit the live website <Icon name="ArrowUpRight" size={20} /></a>
+        <a class="case-visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{isNacre ? 'Explore the demo' : 'Visit the live website'} <Icon name="ArrowUpRight" size={20} /></a>
       </div>
       <div class="case-story"><p class="case-lede">{project.intro}</p>{project.story.map((paragraph) => <p>{paragraph}</p>)}<p>Explore <a href="/work/">more website projects</a>, read about <a href="/services/">Jane’s design and development services</a>, or <a href="/contact/">start a conversation</a> about your own site.</p></div>
     </section>
+
+    {isNacre && <section class="nacre-journey" id="patient-journey" aria-labelledby="patient-journey-title">
+      <div class="nacre-journey-head">
+        <h2 id="patient-journey-title">From first question to first visit<span>.</span></h2>
+        <p>Three design decisions, shown on the screens where a patient would use them.</p>
+      </div>
+      {nacreJourney.map((step, i) => <figure class="nacre-journey-step">
+        <img src={`/images/case-studies/nacre-${step.file}.jpg`} alt={step.alt} width="1348" height="926" loading="lazy" decoding="async" />
+        <figcaption>
+          <span class="case-label">0{i + 1} / Patient journey</span>
+          <h3>{step.title}</h3>
+          <p>{step.note}</p>
+        </figcaption>
+      </figure>)}
+      <p class="nacre-journey-close">Planning a clinic website? <a href="/services/#signature">See what a Muso Signature redesign includes</a>.</p>
+    </section>}
 
     <section class="case-showcase" aria-label="Website views">
       <div class="case-section-top"><span class="case-label">02 / The experience</span><p>{project.designNote}</p></div>
@@ -77,7 +114,7 @@ const schema = graph(
       <div class="case-live-preview-heading">
         <span class="case-label">Explore the finished website</span>
         <h2 id="case-live-preview-title">The site<br />in action<span>.</span></h2>
-        <p>Browse the finished {project.name} website here, or open it in a new tab.</p>
+        <p>{isNacre ? 'Explore the fictional clinic website. It is a demo, not an active clinic or a way to book real care. Reviews, clinic figures and contact details in the demo are illustrative.' : `Browse the finished ${project.name} website here, or open it in a new tab.`}</p>
       </div>
       <div class="live-browser">
         <div class="live-browser-bar">
@@ -104,7 +141,7 @@ const schema = graph(
       <div class="case-live-preview-foot"><span>Live website / {new URL(project.liveUrl).hostname}</span><div><button type="button" data-preview-fallback aria-pressed="false">Preview not showing? Use image</button><a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open full website <Icon name="ArrowUpRight" size={18} /></a></div></div>
     </section>
 
-    <section class="case-outro"><span class="case-label">Explore the project</span><a href={project.liveUrl} target="_blank" rel="noopener noreferrer">SEE IT LIVE <Icon name="ArrowUpRight" size={34} /></a></section>
+    <section class="case-outro"><span class="case-label">Explore the project</span><a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{isNacre ? 'EXPLORE THE DEMO' : 'SEE IT LIVE'} <Icon name="ArrowUpRight" size={34} /></a></section>
     <a class="case-next" href={`/work/${next.slug}/`}>
       <img src={imageUrl(projectAsset(next, 'hero'), 1600)} srcset={imageSrcSet(projectAsset(next, 'hero'), [640, 960, 1280, 1600])} sizes="100vw" alt="" loading="lazy" decoding="async" style={next.slug !== project.slug ? `view-transition-name: project-${next.slug}` : undefined} />
       <span>Next project / {String((index + 1) % total + 1).padStart(2, '0')}</span><strong>{next.name}<Icon name="ArrowUpRight" size={36} /></strong>
@@ -115,3 +152,19 @@ const schema = graph(
   <script src="/work-preview-visibility.js" defer></script>
   <script src="/shop-preview.js" defer></script>
 </Layout>
+
+<style>
+  .nacre-journey { padding: clamp(3.5rem, 7vw, 8rem) clamp(18px, 3vw, 48px); background: var(--case-canvas); color: var(--ink); }
+  .nacre-journey-head { display: grid; gap: 1.5rem 4vw; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; padding-bottom: clamp(2rem, 6vw, 5rem); }
+  .nacre-journey h2 { color: var(--red); font: 700 clamp(2.75rem, 6.8vw, 7rem)/.98 Oswald, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+  .nacre-journey h2 span { color: var(--ink); }
+  .nacre-journey-head p { max-width: 32ch; font-size: clamp(1.125rem, 2.25vw, 1.875rem); line-height: 1.35; }
+  .nacre-journey-step { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem 4vw; align-items: center; border-top: 1px solid currentColor; padding-block: clamp(1.75rem, 4vw, 4rem); }
+  .nacre-journey-step img { height: auto; object-fit: contain; display: block; }
+  .nacre-journey-step h3 { margin: .45em 0 .55em; font: 600 clamp(1.65rem, 3.2vw, 3.25rem)/1.1 Oswald, sans-serif; text-wrap: balance; }
+  .nacre-journey-step p, .nacre-journey-close { max-width: 53ch; font-size: clamp(1rem, 1.55vw, 1.35rem); line-height: 1.5; }
+  .nacre-journey-close a { text-decoration: underline; text-underline-offset: .18em; }
+  @media (max-width: 700px) {
+    .nacre-journey-head, .nacre-journey-step { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
