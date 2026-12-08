@@ -1,0 +1,33 @@
+.home-page .editorial-hero,
+.home-page .editorial-gallery,
+.home-page .hero-foot {
+  border: 0;
+}
+
+.home-page .shop-teaser .shop-link {
+  gap: 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--paper);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.home-page .shop-teaser .shop-link:hover,
+.home-page .shop-teaser .shop-link:focus-visible {
+  background: #b51d2a;
+  color: #fff;
+}
+
+.home-page .contact {
+  min-height: 620px;
+  padding-top: 85px;
+  padding-bottom: 75px;
+}
+
+@media (max-width: 800px) {
+  .home-page .contact { min-height: 560px; padding-top: 70px; padding-bottom: 65px; }
+}
+
+@media (max-width: 560px) {
+  .home-page .contact { min-height: 480px; padding-top: 58px; padding-bottom: 58px; }
+}

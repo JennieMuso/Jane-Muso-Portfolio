@@ -101,18 +101,32 @@ if (contact && pupils.length && window.gsap && fullMotion.matches) {
   contact.addEventListener('pointerleave', () => pupils.forEach((_, index) => { moveX[index](0); moveY[index](0); }));
 }
 
+const aboutStory = document.querySelector('.about-story');
+const revealWords = [...document.querySelectorAll('.about-statement .reveal-word')];
+if (aboutStory && revealWords.length) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let revealFrame = 0;
+  const updateReveal = () => {
+    revealFrame = 0;
+    const rect = aboutStory.getBoundingClientRect();
+    const start = window.innerHeight * .8;
+    const end = window.innerHeight * .35;
+    const progress = Math.max(0, Math.min(1, (start - rect.top) / (rect.height + start - end)));
+    const visible = reducedMotion.matches ? revealWords.length : 4 + Math.round(progress * (revealWords.length - 4));
+    revealWords.forEach((word, index) => word.classList.toggle('revealed', index < visible));
+  };
+  const scheduleReveal = () => {
+    if (!revealFrame) revealFrame = requestAnimationFrame(updateReveal);
+  };
+  window.addEventListener('scroll', scheduleReveal, { passive: true });
+  window.addEventListener('resize', scheduleReveal);
+  window.addEventListener('load', scheduleReveal);
+  reducedMotion.addEventListener('change', scheduleReveal);
+  scheduleReveal();
+}
+
 if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.registerPlugin(ScrollTrigger);
-  const revealWords = [...document.querySelectorAll('.about-statement .reveal-word')];
-  if (revealWords.length && fullMotion.matches) {
-    ScrollTrigger.create({
-      trigger: '.about-story', start: 'top 70%', end: 'bottom 38%', scrub: true,
-      onUpdate: self => {
-        const visible = 4 + Math.round(self.progress * (revealWords.length - 4));
-        revealWords.forEach((word, index) => word.classList.toggle('revealed', index < visible));
-      }
-    });
-  }
   if (fullMotion.matches && !navigator.connection?.saveData) document.querySelectorAll('.insight-media img, .blog-article-image img').forEach(image => {
     gsap.fromTo(image, { yPercent: -6 }, {
       yPercent: 6,
