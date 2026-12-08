@@ -58,6 +58,15 @@
 .not-found-bottom nav a:hover { color: var(--red); }
 .not-found-bottom nav svg { flex: none; }
 
+.not-found-bottom .not-found-timer {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
 @media (max-width: 700px) {
   .not-found { min-height: max(600px, calc(100svh - 65px)); }
   .not-found h1 { font-size: clamp(165px, 38vw, 280px); }
