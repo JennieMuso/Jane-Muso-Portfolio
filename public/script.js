@@ -1,7 +1,7 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
 function fitDisplayTitles() {
-  document.querySelectorAll('.editorial-hero h1, .work-page .page-intro h1').forEach(title => {
+  document.querySelectorAll('.editorial-hero #hero-title, .work-page .page-intro h1').forEach(title => {
     title.style.fontSize = '';
     const range = document.createRange();
     range.selectNodeContents(title);

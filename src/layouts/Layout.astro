@@ -58,8 +58,8 @@ const needsMotion = ['home', 'work', 'blog'].includes(current);
     </div>
     {needsMotion && <script src="/assets/gsap.min.js" defer></script>}
     {needsMotion && <script src="/assets/ScrollTrigger.min.js" defer></script>}
-    <script src="/script.js?v=about-scroll" defer></script>
-    <script src="/editorial-motion.js" defer></script>
+    <script src={bodyClass === 'home-page' ? '/script.js?v=home-heading' : '/script.js?v=about-scroll'} defer></script>
+    <script src={bodyClass === 'home-page' ? '/editorial-motion.js?v=home-heading' : '/editorial-motion.js'} defer></script>
     <script>import '../scripts/scroll-motion.js';</script>
   </body>
 </html>

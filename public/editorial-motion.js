@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // The homepage gallery is the opening sequence. The project imagery leads.
-  register('.editorial-hero h1', 'title');
+  register('.editorial-hero #hero-title', 'title');
   register('.editorial-gallery .project-mini img', 'photo', 110);
   register('.editorial-gallery .project-mini figcaption', 'copy', 110);
   register('.editorial-gallery .gallery-thesis', 'copy');
