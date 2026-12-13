@@ -11,6 +11,32 @@ export async function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 
+function articleParagraphParts(paragraph: string) {
+  const parts: { text: string; href?: string }[] = [];
+  let from = 0;
+  for (const match of paragraph.matchAll(/\bhttps?:\/\/[^\s<>"'\u2018\u2019\u201c\u201d]+/gi)) {
+    const start = match.index;
+    let candidate = match[0].replace(/[.,!?;:]+$/, '');
+    for (const [open, close] of [['(', ')'], ['[', ']'], ['{', '}']]) {
+      while (candidate.endsWith(close) && candidate.split(close).length > candidate.split(open).length) {
+        candidate = candidate.slice(0, -1);
+      }
+    }
+    candidate = candidate.replace(/[.,!?;:]+$/, '');
+    let href: string | undefined;
+    try {
+      const url = new URL(candidate);
+      if (['https:', 'http:'].includes(url.protocol) && !url.username && !url.password) href = url.href;
+    } catch {}
+    if (!href) continue;
+    if (start > from) parts.push({ text: paragraph.slice(from, start), href: undefined });
+    parts.push({ text: candidate, href });
+    from = start + candidate.length;
+  }
+  if (from < paragraph.length) parts.push({ text: paragraph.slice(from), href: undefined });
+  return parts;
+}
+
 const { article } = Astro.props as { article: Article };
 const articles = await getArticles();
 const index = articles.findIndex((item) => item.slug === article.slug);
@@ -45,7 +71,7 @@ const schema = graph(
       <div class="article-content">
         <p class="article-deck">{article.excerpt}</p>
         {article.sections.map((section, sectionIndex) => <>
-          <section id={section.id} class="article-section"><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</section>
+          <section id={section.id} class="article-section"><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p>{articleParagraphParts(paragraph).map(({ text, href }) => href ? <a href={href}>{text}</a> : text)}</p>)}</section>
           {sectionIndex === 1 && article.inlineImage && <figure class="article-inline-image"><img src={imageUrl(article.inlineImage, 1200)} srcset={imageSrcSet(article.inlineImage, [480, 800, 1200])} sizes="(max-width: 650px) 100vw, 760px" alt={article.inlineAlt} loading="lazy" decoding="async" /></figure>}
         </>)}
         {article.references && <aside class="article-references" aria-labelledby="further-reading-title"><h2 id="further-reading-title">Further reading</h2><ul>{article.references.map((reference) => <li><a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.label} <Icon name="ArrowUpRight" size={16} /></a></li>)}</ul></aside>}
@@ -60,3 +86,23 @@ const schema = graph(
   <script src="/article-toc.js" defer></script>
   <script src="/hero-parallax.js" defer></script>
 </Layout>
+
+<style>
+  .article-content .article-deck { padding-bottom: clamp(36px, 5vw, 64px); }
+  .article-content .article-section { padding: 0 0 clamp(38px, 5vw, 68px); }
+  .article-content .article-section h2 { margin-bottom: clamp(18px, 2.8vw, 32px); }
+  .article-content .article-section p { margin-bottom: clamp(16px, 2vw, 24px); }
+  .article-content .article-section p:last-child { margin-bottom: 0; }
+  .article-content .article-inline-image { margin: 0 0 clamp(38px, 5vw, 68px); }
+  .article-section p a {
+    color: var(--red);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+  .article-section p a:hover { color: var(--ink); }
+  .article-section p a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
