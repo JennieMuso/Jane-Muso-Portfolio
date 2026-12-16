@@ -1,0 +1,27 @@
+---
+/* A printed edge around the studio's pair of eyes. */
+const edge = Array.from({ length: 24 }, (_, i) => {
+  const point = (angle: number, radius: number) => {
+    const rad = (i + angle) * Math.PI / 12;
+    return [80 + radius * Math.cos(rad), 80 + radius * Math.sin(rad)].map(n => n.toFixed(2)).join(' ');
+  };
+  return `${i === 0 ? 'M' : 'L'}${point(0, 74)} Q${point(.5, 85)} ${point(1, 74)}`;
+}).join(' ');
+---
+<svg viewBox="0 0 160 160" aria-hidden="true" class="seal">
+  <path d={edge} fill="var(--pink)" />
+  <defs>
+    <path id="seal-top" d="M 23 80 A 57 57 0 0 1 137 80" />
+    <path id="seal-bottom" d="M 14 80 A 66 66 0 0 0 146 80" />
+  </defs>
+  <g fill="currentColor" font-family="DM Sans, sans-serif" font-weight="700" font-size="14" letter-spacing="1.4" text-anchor="middle">
+    <text><textPath href="#seal-top" startOffset="50%">MUSO DESIGN</textPath></text>
+    <text><textPath href="#seal-bottom" startOffset="50%" letter-spacing="3">STUDIO</textPath></text>
+    <path d="M18 73v14m-7-7h14m110 0h14m-7-7v14" stroke="currentColor" stroke-width="3" />
+    <g transform="rotate(9 80 80)">
+      <ellipse cx="66" cy="70" rx="7.5" ry="20"/>
+      <ellipse cx="94" cy="70" rx="7.5" ry="20"/>
+      <path d="M42 90 C54 129 105 129 118 90 M36 94l11-7m66 0 11 7" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none" />
+    </g>
+  </g>
+</svg>

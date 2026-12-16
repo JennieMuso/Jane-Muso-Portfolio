@@ -1,15 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import InsightCard from '../components/InsightCard.astro';
-import Faq from '../components/Faq.astro';
 import type { Article } from '../data/articles';
 import type { Project } from '../data/projects';
 import { getArticles } from '../lib/blog';
 import { getHomePage } from '../lib/home';
 import { getProjects } from '../lib/work';
 import { projectAsset } from '../data/projects';
-import { imageUrl, imageSrcSet } from '../lib/image';
+import Prints from '../components/home/Prints.astro';
+import { homeImage } from '../components/home/image';
+import '../components/home/home.css';
 import { contentUpdated, faqSchema, graph, organizationSchema, personSchema, siteUrl } from '../data/seo';
 const [articles, projects, home] = await Promise.all([getArticles(), getProjects(), getHomePage()]);
 const homeTitle = "Web Design & Redesign for Service Businesses | Muso";
@@ -19,8 +19,6 @@ const projectSubtitles: Record<string, string> = {
   "nacre-dental": "A bilingual dental site",
   "jin-restaurant": "An intimate omakase dining experience"
 };
-const aboutWords = home.aboutStatement.split(' ');
-const miniClasses = ['mini-verya', 'mini-bayline', 'mini-jin', 'mini-nacre'];
 const chosenProjects = home.featuredProjectSlugs.map((slug) => projects.find((project) => project.slug === slug)).filter((project): project is Project => Boolean(project));
 const featuredProjects = (chosenProjects.length ? chosenProjects : projects).slice(0, 4);
 const chosenArticles = home.featuredArticleSlugs.map((slug) => articles.find((article) => article.slug === slug)).filter((article): article is Article => Boolean(article));
@@ -33,88 +31,127 @@ const schema = graph(
   faqSchema(home.faqs)
 );
 ---
-<Layout title={homeTitle} description={home.seoDescription} current='home' styles={['fonts.css','styles.css?v=home-heading','editorial.css','projects.css?v=home-heading','reference-layout.css?v=home-heading','refinements.css?v=home-heading','final-touches.css','latest.css','insights.css','preview-fixes.css','iteration.css','content-updates.css','faq.css','home-polish.css']} bodyClass="home-page" schema={schema} modified={contentUpdated}>
+<Layout title={homeTitle} description={home.seoDescription} current="home" styles={['fonts.css', 'styles.css']}
+  bodyClass="studio-home" schema={schema} modified={contentUpdated}>
+  <section class="opening" aria-labelledby="home-service-heading">
+    <div class="pitch">
+      <h1 id="home-service-heading">Websites for <br />service businesses.</h1>
+      <p>I’m Jane Muso. I build and redesign websites for clinics, restaurants and other service businesses in the UAE and Kenya, making it easy for customers to book or enquire.</p>
+      <div class="actions">
+        <a class="action" href="/services/">Explore services <Icon name="ArrowUpRight" /></a>
+        <a class="inline" href="#selected-work">See my work <Icon name="ArrowDown" /></a>
+      </div>
+    </div>
+    {featuredProjects.length > 0 && <Prints projects={featuredProjects} />}
+  </section>
 
-      <section class="hero editorial-hero" id="work" aria-labelledby="home-service-heading">
-        <div id="hero-title" aria-hidden="true">Muso<span>.designs</span></div>
-        <div class="muso-home-offer">
-          <div>
-            <h1 id="home-service-heading" class="muso-service-heading">Website design and redesign for service businesses</h1>
-            <p>I design and build websites for clinics, restaurants, and other service businesses in the UAE and Kenya. I make it easier for your customers to understand what you offer and give them a clear way to book or enquire.</p>
+  <section class="portfolio" id="work" aria-labelledby="selected-work">
+    <div class="section-heading">
+      <h2 id="selected-work">Selected work</h2>
+      <a class="inline" href="/work/">All projects <Icon name="ArrowUpRight" /></a>
+    </div>
+    <div class="spreads">
+      {featuredProjects.map(project => (
+        <a class="case" href={`/work/${project.slug}/`}>
+          <div class="screen">
+            <img {...homeImage(project.images?.desktop || projectAsset(project, 'hero'), [640, 960, 1440])}
+              sizes="(max-width: 760px) 90vw, 46vw" width="1440" height="900" loading="lazy" decoding="async"
+              alt={project.imageAlts?.desktop || project.heroAlt} />
           </div>
-          <div class="muso-home-actions">
-            <a href="/services/">Explore website packages <Icon name="ArrowUpRight" size={18} /></a>
+          <div class="caption">
+            <h3>{project.name}</h3>
+            <Icon name="ArrowUpRight" size={30} />
           </div>
-        </div>
-        <div class="editorial-gallery" id="selected-work" aria-label="Featured projects">
-          {featuredProjects.map((project, index) => <figure class:list={['project-mini', miniClasses[index]]}><img src={imageUrl(projectAsset(project, 'hero'), 768)} srcset={imageSrcSet(projectAsset(project, 'hero'), [320, 480, 768])} sizes="(max-width: 560px) 50vw, 25vw" alt={project.heroAlt} width="768" height="512" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'} decoding="async" style={`view-transition-name: project-${project.slug}`} /><figcaption><strong>{project.name}</strong>{projectSubtitles[project.slug] && <span>{projectSubtitles[project.slug]}</span>}</figcaption><a class="mini-link" href={`/work/${project.slug}/`} aria-label={`View ${project.name} case study`}><span class="project-view-cue">View work <Icon name="ArrowUpRight" size={17} /></span></a></figure>)}
-          <p class="gallery-thesis">{home.galleryThesis.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}</p>
-        </div>
+          <p>{projectSubtitles[project.slug] || project.intro}</p>
+        </a>
+      ))}
+    </div>
+  </section>
 
-      </section>
+  <section class="columns" id="solutions" aria-labelledby="solutions-title">
+    <div class="intro">
+      <h2 id="solutions-title">{home.servicesHeading}</h2>
+      <p>{home.servicesIntro}</p>
+    </div>
+    <div>
+      {home.services.map((service, index) => (
+        <details name="services" open={index === 0}>
+          <summary>{service.title} <Icon name="Plus" size={26} /></summary>
+          {service.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          <p><strong>{service.audience}</strong></p>
+        </details>
+      ))}
+      <a class="action" href="/services/">Compare website packages <Icon name="ArrowUpRight" /></a>
+      <p class="tools">{home.workflowTools}</p>
+    </div>
+  </section>
 
-      <section class="solutions" id="solutions" aria-labelledby="solutions-title">
-        <div class="solutions-intro"><h2 id="solutions-title">{home.servicesHeading.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}<span>.</span></h2><p>{home.servicesIntro}</p></div>
-        <div class="solutions-list">
-          {home.services.map((service, index) => <details class="solution" open={index === 0}><summary><span>{service.title}</span><img src={imageUrl(service.image, 640)} srcset={imageSrcSet(service.image, [320, 480, 640])} sizes="(max-width: 560px) 96px, (max-width: 800px) 180px, 40vw" alt="" width="630" height="624" loading="lazy" decoding="async" /></summary><div class="solution-content"><div class="solution-copy">{service.paragraphs.map((paragraph) => <p>{paragraph}</p>)}<span>{service.audience}</span></div></div></details>)}
-        </div>
-        <a class="text-link services-home-link" href="/services/">Compare website packages <Icon name="ArrowUpRight" size={20} /></a>
-        <p class="muso-home-tools">{home.workflowTools}</p>
-      </section>
+  <section id="about" aria-labelledby="about-title">
+    <figure>
+      <img {...homeImage(home.aboutPortrait, [320, 640, 960])} sizes="(max-width: 760px) 70vw, 30vw"
+        alt={home.aboutPortraitAlt} width="1086" height="1448" loading="lazy" decoding="async" />
+      <figcaption>{home.aboutRole}</figcaption>
+    </figure>
+    <div>
+      <h2 id="about-title">Meet {home.aboutName}</h2>
+      <p>{home.aboutStatement}</p>
+      <a class="inline" href={home.aboutLinkUrl} target="_blank" rel="noopener noreferrer">{home.aboutLinkLabel} <Icon name="ArrowUpRight" /></a>
+    </div>
+  </section>
 
-      <section class="manifesto about-story" id="about" aria-labelledby="about-title">
-        <div class="about-top"><span class="about-photo"><img src={imageUrl(home.aboutPortrait, 480)} srcset={imageSrcSet(home.aboutPortrait, [160, 320, 480])} sizes="(max-width: 560px) 90px, 180px" alt={home.aboutPortraitAlt} width="1086" height="1448" loading="lazy" decoding="async" /></span><span class="about-name">{home.aboutName}<br />{home.aboutRole}</span></div>
-        <h2 id="about-title" class="about-statement" aria-label={home.aboutStatement}>{aboutWords.map((word, index) => <><span class:list={['reveal-word', { revealed: index < 4 }]}>{word}</span>{index < aboutWords.length - 1 ? ' ' : ''}</>)}</h2>
-        <a class="text-link about-link" href={home.aboutLinkUrl} target="_blank" rel="noopener noreferrer">{home.aboutLinkLabel} <Icon name="ArrowUpRight" size={20} /></a>
-      </section>
+  <div class="journal">
+    <section id="insights" aria-labelledby="insights-title">
+      <h2 id="insights-title">Studio notes</h2>
+      <p>{home.insightsIntro}</p>
+      {featuredArticles.map(article => (
+        <a class="story" href={`/blog/${article.slug}/`}>
+          <span>{article.title}</span> <Icon name="ArrowUpRight" size={24} />
+        </a>
+      ))}
+      <a href="/blog/" class="inline">More insights <Icon name="ArrowUpRight" /></a>
+    </section>
+    <section id="shop" aria-labelledby="shop-title">
+      <a href="/shop/" class="shop-photo">
+        <img src="/assets/shop-studio.jpg" alt="Browse the Muso shop" width="1672" height="941" loading="lazy" />
+      </a>
+      <h2 id="shop-title">{home.shopHeading}</h2>
+      <p>{home.shopIntro}</p>
+      <a class="inline" href="/shop/">Explore the shop <Icon name="ArrowUpRight" /></a>
+    </section>
+  </div>
 
-      <section class="insights" id="insights" aria-labelledby="insights-title"><div class="insights-head"><h2 id="insights-title">{home.insightsHeading.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}<span>.</span></h2><p>{home.insightsIntro}</p></div><div class="insights-grid">
-        {featuredArticles.map((article, index) => <InsightCard article={article} featured={index === 0} />)}
-      </div><a class="text-link insights-more" href="/blog/">View more insights <Icon name="ArrowUpRight" size={20} /></a></section>
+  <section class="columns" id="questions" aria-labelledby="home-faq-title">
+    <div class="intro"><h2 id="home-faq-title">{home.faqHeading}</h2><p>{home.faqIntro}</p></div>
+    <div>
+      {home.faqs.map((item, index) => (
+        <details open={index === 0}>
+          <summary>{item.question} <Icon name="Plus" size={26} /></summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
 
-      <section class="shop-teaser" id="shop" aria-labelledby="shop-title"><h2 id="shop-title">{home.shopHeading.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}<span>.</span></h2><div class="shop-bottom"><p>{home.shopIntro}</p><a class="text-link shop-link" href="/shop/">Explore the shop <Icon name="ArrowUpRight" size={20} /></a></div></section>
-      <Faq id="home-faq-title" title={home.faqHeading} intro={home.faqIntro} questions={home.faqs} />
-      <section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-main"><div class="contact-copy"><p>{home.contactKicker}</p><h2 id="contact-title">{home.contactHeading.split('\n').map((line, index) => <>{index > 0 && <br />}{line}</>)}<span>.</span></h2></div><div class="contact-eyes" aria-hidden="true"><span class="contact-eye"><span class="contact-pupil"></span></span><span class="contact-eye"><span class="contact-pupil"></span></span></div></div><a href="/contact/" class="contact-link">{home.contactLinkLabel} <Icon name="ArrowUpRight" size={20} /></a></section>
-
+  <section id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">{home.contactKicker}</h2>
+      <a href="/contact/" class="action">{home.contactLinkLabel} <Icon name="ArrowUpRight" /></a>
+    </div>
+    <img src="/assets/contact-illustration.webp" width="720" height="480" alt="" loading="lazy" />
+  </section>
 </Layout>
 
-<style>
-  .muso-home-offer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 1.25rem 4rem;
-    padding-block: clamp(1.5rem, 3vw, 3rem) clamp(1.6rem, 3vw, 3.2rem);
+<script>
+  // Keep the shared navigation's accessible name in sync with the studio lockup.
+  document.querySelector('.brand')?.setAttribute('aria-label', 'JM. Muso Design Studio, home');
+
+  // The mobile menu covers the page. Keep Tab inside the visible navigation.
+  const menu = document.querySelector('.menu-toggle');
+  if (menu) {
+    const background = document.querySelectorAll<HTMLElement>('.brand, main, footer');
+    new MutationObserver(() => {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      background.forEach(element => { element.inert = open; });
+    }).observe(menu, { attributes: true, attributeFilter: ['aria-expanded'] });
   }
-  .muso-home-offer .muso-service-heading {
-    margin: 0 0 .65rem;
-    max-width: 30ch;
-    font-size: clamp(1.45rem, 2.8vw, 3rem);
-    letter-spacing: -.035em;
-    line-height: 1.12;
-    text-wrap: balance;
-    text-transform: uppercase;
-  }
-  .muso-home-offer p {
-    max-width: 59ch;
-    margin: 0;
-    font-size: clamp(1rem, 1.4vw, 1.25rem);
-    line-height: 1.5;
-  }
-  .muso-home-actions { display: flex; flex-wrap: wrap; gap: .875rem 1.5rem; }
-  .muso-home-actions a {
-    display: inline-flex;
-    align-items: center;
-    gap: .55rem;
-    padding-block: .4rem;
-    border-bottom: 1px solid;
-    font-weight: 700;
-  }
-  .muso-home-actions a:first-child { color: var(--red); }
-  #selected-work { scroll-margin-top: 6rem; }
-  .project-mini figcaption span { font-size: clamp(.75rem, .95vw, .875rem); }
-  .muso-home-tools { color: var(--muted); font-size: .875rem; margin: 1.75rem 0 0; }
-  @media (max-width: 800px) {
-    .muso-home-offer { grid-template-columns: minmax(0, 1fr); }
-  }
-</style>
+</script>

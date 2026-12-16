@@ -1,0 +1,124 @@
+---
+import Icon from '../Icon.astro';
+import StudioSeal from './StudioSeal.astro';
+import type { Project } from '../../data/projects';
+import { projectAsset } from '../../data/projects';
+import { homeImage } from './image';
+
+const { projects } = Astro.props as { projects: Project[] };
+// Lead with JIN's red counter whenever it is in the editor's selection.
+const start = Math.max(0, projects.findIndex(project => project.slug === 'jin-restaurant'));
+const prints = [...projects.slice(start), ...projects.slice(0, start)];
+---
+<div class="prints" role="region" aria-label="Featured projects" aria-roledescription="carousel">
+  <div class="stack">
+    {prints.map((project, i) => (
+      <a class="print" data-position={i} href={`/work/${project.slug}/`} inert={i !== 0}
+         aria-label={`View ${project.name} case study`}>
+        <img {...homeImage(projectAsset(project, 'hero'), [480, 768, 1200])}
+          alt={project.heroAlt} width="720" height="840" sizes="(max-width: 760px) 75vw, 34vw"
+          fetchpriority={i === 0 ? 'high' : 'low'} draggable="false" />
+      </a>
+    ))}
+    <StudioSeal />
+  </div>
+  <div class="controls">
+    <button type="button" hidden aria-label="Previous project"><Icon name="ArrowLeft" size={24} /></button>
+    <div aria-live="polite" aria-atomic="true">
+      {prints.map((project, i) => <a href={`/work/${project.slug}/`} hidden={i !== 0}>{project.name} <Icon name="ArrowUpRight" size={18} /></a>)}
+    </div>
+    <button type="button" hidden aria-label="Next project"><Icon name="ArrowLeft" size={24} /></button>
+  </div>
+</div>
+
+<script>
+  const prints = document.querySelectorAll<HTMLAnchorElement>('.print');
+  const captions = document.querySelectorAll<HTMLAnchorElement>('.prints .controls a');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.prints button');
+  let current = 0;
+
+  function turn(step: number) {
+    current = (current + step + prints.length) % prints.length;
+    prints.forEach((print, i) => {
+      print.dataset.position = String((i - current + prints.length) % prints.length);
+      print.inert = i !== current;
+      captions[i].hidden = print.inert;
+    });
+  }
+
+  const stack = document.querySelector<HTMLElement>('.stack');
+  if (stack && prints.length > 1) {
+    let startX = 0;
+    stack.addEventListener('pointerdown', event => {
+      startX = event.clientX;
+    });
+    stack.addEventListener('pointerup', event => {
+      const distance = event.clientX - startX;
+      if (event.pointerType !== 'touch' || Math.abs(distance) < 40) return;
+      turn(distance < 0 ? 1 : -1);
+    });
+    buttons.forEach((button, i) => {
+      button.hidden = false;
+      button.addEventListener('click', () => turn(i ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .prints { width: 100%; color: var(--red); }
+  .stack { width: 74%; aspect-ratio: .92; margin: auto; position: relative; isolation: isolate; touch-action: pan-y pinch-zoom; }
+  .print {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-4deg);
+    z-index: 3;
+    overflow: hidden;
+    background: var(--pink);
+  }
+  .print[data-position="1"] { transform: translate(10%, 1%) rotate(9deg); z-index: 2; }
+  .print[data-position="2"] { transform: translate(-9%, 1%) rotate(-12deg); z-index: 1; }
+  .print[data-position="3"] { transform: scale(.9); z-index: 0; }
+  .print img { object-position: 51% center; }
+  .stack :global(.seal) {
+    width: 33%;
+    position: absolute;
+    top: -7%;
+    right: -20%;
+    transform: rotate(12deg);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 13% auto 0;
+    width: 78%;
+    font-weight: 700;
+  }
+  .controls a:not([hidden]) { display: inline-flex; align-items: center; gap: .45em; }
+  button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    color: inherit;
+    background: var(--pink);
+    cursor: pointer;
+  }
+  button:last-child { transform: rotate(180deg); }
+  button:hover, button:focus-visible { background: var(--red); color: var(--paper); }
+  @media (max-width: 900px) {
+    .controls { width: 95%; text-align: center; }
+    button { flex: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .print { transition: transform 620ms var(--ease); animation: fan 750ms var(--ease); }
+    @keyframes fan { from { transform: translateY(4%) rotate(0); } }
+    .print img, .stack :global(.seal) { transition: transform 650ms var(--ease); }
+    .print:hover img, .print:focus-visible img { transform: scale(1.045); }
+    .stack:has(.print:hover) :global(.seal) { transform: rotate(25deg); }
+    .print[data-position="0"] img { animation: reveal 600ms var(--ease); }
+    @keyframes reveal { from { opacity: .65; transform: scale(1.08); } }
+  }
+</style>
