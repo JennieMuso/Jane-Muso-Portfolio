@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import InsightCard from '../components/InsightCard.astro';
 import Faq from '../components/Faq.astro';
 import type { Article } from '../data/articles';
+import { projectSubtitles } from '../data/project-subtitles';
 import type { Project } from '../data/projects';
 import { getArticles } from '../lib/blog';
 import { getHomePage } from '../lib/home';
@@ -13,12 +14,7 @@ import { imageUrl, imageSrcSet } from '../lib/image';
 import { contentUpdated, faqSchema, graph, organizationSchema, personSchema, siteUrl } from '../data/seo';
 const [articles, projects, home] = await Promise.all([getArticles(), getProjects(), getHomePage()]);
 const homeTitle = "Web Design & Redesign for Service Businesses | Muso";
-const projectSubtitles: Record<string, string> = {
-  "veyra-cargo": "Freight from China to the UAE",
-  "bayline-legal": "Business law, made easier to navigate",
-  "nacre-dental": "A bilingual dental site",
-  "jin-restaurant": "An intimate omakase dining experience"
-};
+
 const aboutWords = home.aboutStatement.split(' ');
 const miniClasses = ['mini-verya', 'mini-bayline', 'mini-jin', 'mini-nacre'];
 const chosenProjects = home.featuredProjectSlugs.map((slug) => projects.find((project) => project.slug === slug)).filter((project): project is Project => Boolean(project));
