@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import { projectSubtitles } from '../data/project-subtitles';
 import { projectAsset } from '../data/projects';
 import { imageUrl, imageSrcSet } from '../lib/image';
 import { getProjects, getWorkPage } from '../lib/work';
@@ -18,10 +19,14 @@ const schema = graph(organizationSchema, { '@type': 'CollectionPage', name: 'Web
     <div class="work-grid">
       {projects.map((project, index) => <article class:list={['work-item', `work-item-${positions[index % positions.length]}`]}>
         <div class="work-media"><img src={imageUrl(projectAsset(project, 'hero'), 1400)} srcset={imageSrcSet(projectAsset(project, 'hero'), [480, 800, 1100, 1400])} sizes="(max-width: 560px) 100vw, 55vw" alt={project.heroAlt} loading="lazy" decoding="async" style={`view-transition-name: project-${project.slug}`} /></div>
-        <div class="work-caption"><h3>{project.name}</h3><span>Website design &amp; development</span></div>
+        <div class="work-caption"><h3>{project.name}</h3><span class="work-project-description">{projectSubtitles[project.slug] || project.intro}</span></div>
         <a class="work-card-link" href={`/work/${project.slug}/`} aria-label={`View ${project.name} case study`}></a>
       </article>)}
     </div>
     <div class="work-end"><p class="work-note">{workPage.endNote}</p><a class="text-link" href="/contact/">Discuss a project <Icon name="ArrowUpRight" size={20} /></a></div>
   </section>
 </Layout>
+
+<style>
+  .work-caption .work-project-description { color: #59504e; text-transform: none; letter-spacing: normal; }
+</style>
