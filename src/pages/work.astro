@@ -28,5 +28,7 @@ const schema = graph(organizationSchema, { '@type': 'CollectionPage', name: 'Web
 </Layout>
 
 <style>
-  .work-caption .work-project-description { color: #59504e; text-transform: none; letter-spacing: normal; }
+  .work-item .work-caption { display: grid; justify-content: start; gap: 5px; }
+  .work-item .work-caption h3 { color: var(--ink); }
+  .work-caption .work-project-description { color: var(--muted); text-transform: none; letter-spacing: normal; font-weight: 400; margin: 0; }
 </style>
