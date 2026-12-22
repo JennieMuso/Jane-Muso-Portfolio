@@ -1,21 +1,26 @@
-/* Keep the grain on the paper, beneath typography and images. */
+/* Keep the film grain on the paper, beneath typography and images. */
 body::before {
   content: '';
   position: fixed;
   inset: -24px;
   z-index: 0;
   pointer-events: none;
-  background: url('/assets/grain.webp') repeat;
-  opacity: 0.12;
-  animation: grain-drift 16s ease-in-out infinite alternate;
+  background: url('/assets/home-film-grain.png') repeat;
+  background-size: 96px 96px;
+  opacity: .065;
+  animation: muso-home-film-grain .72s steps(1, end) infinite;
 }
 
-@keyframes grain-drift {
-  from { transform: translate3d(-12px, -8px, 0); }
-  to { transform: translate3d(12px, 8px, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@keyframes muso-home-film-grain {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    14% { transform: translate3d(-11px, 7px, 0); }
+    29% { transform: translate3d(6px, -13px, 0); }
+    43% { transform: translate3d(14px, 4px, 0); }
+    57% { transform: translate3d(-4px, -8px, 0); }
+    71% { transform: translate3d(9px, 12px, 0); }
+    86% { transform: translate3d(-15px, 1px, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; transform: none; }
 }
 
