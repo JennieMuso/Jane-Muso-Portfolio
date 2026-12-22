@@ -1,0 +1,92 @@
+---
+import { imageUrl, imageSrcSet } from '../lib/image';
+
+const { sectionId } = Astro.props as { sectionId: string };
+type Art = { src: string; alt: string; caption: string; width: number; height: number };
+const media = {
+  head: 'https://cdn.sanity.io/images/lpyuxxi7/production/6cdc24578eab845efa4ec9f02ca05ff6e13f30c4-1111x1416.webp',
+  sticker: 'https://cdn.sanity.io/images/lpyuxxi7/production/7eba7114c19214f8e90eaff60847e250ce8d774d-919x1500.webp',
+  wardrobe: 'https://cdn.sanity.io/images/lpyuxxi7/production/993bae34fe7f6ba39a336f093d1c4c9a9689f100-1500x844.webp',
+  expression1: 'https://cdn.sanity.io/images/lpyuxxi7/production/f384b45c86ac2aedc1e202af94990c22c03a911f-510x650.webp',
+  expression2: 'https://cdn.sanity.io/images/lpyuxxi7/production/793b8d58d32cdc7f5986dc6a4b3f25136f0bbf76-510x650.webp',
+  expression3: 'https://cdn.sanity.io/images/lpyuxxi7/production/8977a05e3873b200f5c29423f8be5d577119fc10-510x650.webp',
+  expression4: 'https://cdn.sanity.io/images/lpyuxxi7/production/e4d0330c8f83501b5b0b2e46f1b40c3772e2a0cd-510x650.webp',
+  expression5: 'https://cdn.sanity.io/images/lpyuxxi7/production/6e4a21d60ca19ea424698a61e86e90585d328565-510x650.webp',
+  expression6: 'https://cdn.sanity.io/images/lpyuxxi7/production/6de096c92c4f445c340d024a826d8e9d3e3bf28d-510x650.webp',
+  naturalHead: 'https://cdn.sanity.io/images/lpyuxxi7/production/362c7b2e7ec18936f63f2f4851c80022e21e5831-1111x1416.webp',
+  christmasPoster: 'https://cdn.sanity.io/images/lpyuxxi7/production/e30ad512d5fd2fc9b7d405af327183d7e578671d-1080x1920.jpg',
+  realisticPoster: 'https://cdn.sanity.io/images/lpyuxxi7/production/e9ac0247987307c657d50e97fb2fd8cddf233a0f-1080x1920.jpg',
+  christmasVideo: 'https://cdn.sanity.io/files/lpyuxxi7/production/37c69acebba808f63d00e68970da6a609acea1cb.mp4',
+  realisticVideo: 'https://cdn.sanity.io/files/lpyuxxi7/production/8eb4e7fd5120230aa5fc5e84c8ad72dbcf3532fd.mp4',
+};
+const referencePhotos: Art[] = [
+  { src: media.head, alt: 'Generated Mini Jane head with glasses and locs', caption: 'The original generated head asset.', width: 1111, height: 1416 },
+  { src: media.sticker, alt: 'Generated sticker-style Mini Jane in a burgundy blazer and cream trousers', caption: 'The separate head and outfit combined.', width: 919, height: 1500 },
+];
+const wardrobe: Art = { src: media.wardrobe, alt: 'Three generated headless outfit positions in burgundy blazer, cream trousers and sneakers', caption: 'Separate full-body poses let us reuse the same character.', width: 1500, height: 844 };
+const expressionNames = ['Smiling', 'Laughing', 'Thinking', 'Surprised', 'Eye Roll', 'Exhausted'];
+const expressions: Art[] = [media.expression1, media.expression2, media.expression3, media.expression4, media.expression5, media.expression6].map((src, i) => ({ src, alt: 'Generated Mini Jane expression: ' + expressionNames[i], caption: expressionNames[i], width: 510, height: 650 }));
+const animation: Art[] = [
+  { src: media.sticker, alt: 'Original sticker-style generated character', caption: 'Sticker-style cutout.', width: 919, height: 1500 },
+  { src: media.naturalHead, alt: 'Generated natural-edge portrait, glasses and locs', caption: 'Refined natural-edge head asset.', width: 1111, height: 1416 },
+];
+const pairs = sectionId === 'reference-photos' ? referencePhotos : sectionId === 'animation' ? animation : [];
+const videos = [
+  { title: '01. Playful Christmas sticker style', src: media.christmasVideo, poster: media.christmasPoster, caption: 'White outlines, Christmas lights, expressive reactions and animated examples. Same recorded narration.' },
+  { title: '02. Realistic character style', src: media.realisticVideo, poster: media.realisticPoster, caption: 'Natural edges, smaller head proportions and different graphics. Same recorded narration.' },
+];
+---
+{pairs.length > 0 && <div class="mini-jane-media mini-jane-pair">
+  {pairs.map((art) => <figure>
+    <img src={imageUrl(art.src, 800)} srcset={imageSrcSet(art.src, [360, 600, 800])} sizes="(max-width: 650px) 46vw, 350px" width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
+    <figcaption>{art.caption}</figcaption>
+  </figure>)}
+</div>}
+{sectionId === 'wardrobe' && <figure class="mini-jane-media mini-jane-wardrobe">
+  <img src={imageUrl(wardrobe.src, 1200)} srcset={imageSrcSet(wardrobe.src, [480, 800, 1200])} sizes="(max-width: 650px) 100vw, 760px" width={wardrobe.width} height={wardrobe.height} alt={wardrobe.alt} loading="lazy" decoding="async" />
+  <figcaption>{wardrobe.caption}</figcaption>
+</figure>}
+{sectionId === 'expressions' && <div class="mini-jane-media mini-jane-expressions">
+  {expressions.map((art) => <figure>
+    <img src={imageUrl(art.src, 510)} srcset={imageSrcSet(art.src, [255, 380, 510])} sizes="(max-width: 420px) 46vw, 240px" width={art.width} height={art.height} alt={art.alt} loading="lazy" decoding="async" />
+    <figcaption>{art.caption}</figcaption>
+  </figure>)}
+</div>}
+{sectionId === 'finished-video' && <div class="mini-jane-media mini-jane-videos">
+  {videos.map((video) => <figure>
+    <h3>{video.title}</h3>
+    <video width="1080" height="1920" playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback oncontextmenu="return false" preload="none" poster={imageUrl(video.poster, 760)} aria-label={video.title}>
+      <source src={video.src} type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+    <figcaption>{video.caption}</figcaption>
+  </figure>)}
+</div>}
+
+<style>
+  .mini-jane-media { margin: 0 0 clamp(38px, 5vw, 68px); min-width: 0; }
+  .mini-jane-media figure { margin: 0; min-width: 0; }
+  .mini-jane-media img { display: block; width: 100%; height: auto; object-fit: contain; background: #ede5d8; padding: 12px; border-radius: 4px; }
+  .mini-jane-media figcaption { font: 400 13px/1.5 'DM Sans', sans-serif; color: var(--muted, #59504e); padding: 10px 0 0; }
+  .mini-jane-pair, .mini-jane-expressions, .mini-jane-videos { display: grid; align-items: start; }
+  .mini-jane-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .mini-jane-pair img { height: clamp(225px, 37vw, 430px); }
+  .mini-jane-wardrobe img { max-height: 620px; }
+  .mini-jane-expressions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .mini-jane-expressions img { height: clamp(120px, 22vw, 260px); padding: 8px; }
+  .mini-jane-expressions figcaption, .mini-jane-videos figcaption { text-align: center; }
+  .mini-jane-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .mini-jane-videos h3 { font: 600 17px/1.4 'DM Sans', sans-serif; margin: 0 0 14px; text-align: center; min-height: 2.8em; display: grid; place-items: center; }
+  .mini-jane-videos video { width: 100%; height: auto; aspect-ratio: 9/16; display: block; margin-inline: auto; background: #191515; border-radius: 6px; object-fit: contain; }
+  @media (max-width: 800px) { .mini-jane-pair img { height: 240px; } }
+  @media (max-width: 650px) {
+    .mini-jane-videos { grid-template-columns: 1fr; gap: 32px; }
+    .mini-jane-videos video { width: min(100%, 380px); }
+    .mini-jane-videos h3 { min-height: 0; }
+  }
+  @media (max-width: 420px) {
+    .mini-jane-pair { gap: 10px; }
+    .mini-jane-pair img { height: 200px; }
+    .mini-jane-expressions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
